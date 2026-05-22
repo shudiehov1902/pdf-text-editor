@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Text Editor | WEBTE2</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="toolbar">
+      <button id="btnSelect" type="button">Vybrať PDF</button>
+      <input type="file" id="fileInput" accept=".pdf,application/pdf" hidden>
+
+      <div class="fileState">
+        <div id="filename" class="filename">PDF súbor nevybraný</div>
+        <div id="status" class="status status--info">Čakám na PDF.</div>
+      </div>
+
+      <span id="editBadge" class="badge hidden">0 zmien</span>
+      <button id="btnSave" type="button" disabled>Stiahnuť upravené PDF</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section id="dropZone" class="dropZone">
+      <div class="dropZone__icon">PDF</div>
+      <h1>PDF Text Editor</h1>
+      <p>Presuňte sem PDF alebo kliknite na tlačidlo <strong>Vybrať PDF</strong>.</p>
+      <small>Po načítaní kliknite priamo na text v náhľade, upravte ho na mieste a stiahnite nový PDF súbor.</small>
+    </section>
+
+    <section id="warningPanel" class="warningPanel hidden"></section>
+
+    <section id="viewer" class="viewer" hidden></section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
